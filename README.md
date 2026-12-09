@@ -9,7 +9,7 @@ Nothing here belongs to a specific project. Each project keeps its own conventio
 | Doc | What it covers |
 |---|---|
 | [Methodology](docs/methodology.md) | An iterative, progressive way of working based on XP: roles with an agent, the double loop, light spec-anchored SDD, thin slices, guides and sensors. |
-| [Software design principles](docs/software-design/principles.md) | My principles (readability, modularity, encapsulation, hierarchy, testability) and how they reach SOLID's goals. |
+| [Software design principles](docs/software-design/principles.md) | My principles (readability, modularity, encapsulation, hierarchy, testability), where they come from, and where SOLID falls short of them. |
 | [Tidy First and refactoring](docs/software-design/tidy-first-and-refactoring.md) | Refactor versus tidying, when to tidy first, and smells with their refactorings. |
 
 ## The plugin: `no-yolo`

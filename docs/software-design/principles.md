@@ -6,13 +6,10 @@ The goals are **readability** and **maintainability**. Every other principle ser
 
 ## Where they come from
 
-My principles bring together three sources:
+1. **Luis Fernández Muñoz**, my professor at the Universidad Politécnica de Madrid. His principles are the backbone of mine, and their original Spanish names appear in brackets.
+2. **My own practice**, which adds Kent Beck's rule of symmetry and treats testability as a first-class concern.
 
-1. **SOLID** (Robert C. Martin): the most widely known design principles.
-2. **Luis Fernández Muñoz**, my professor at the Universidad Politécnica de Madrid. His principles are the backbone of mine, and their original Spanish names appear in brackets.
-3. **My own practice**, which adds Kent Beck's rule of symmetry and treats testability as a first-class concern.
-
-The key idea: **SOLID describes goals; these principles describe the structural properties that reach them.** "A class should have one reason to change" says what to aim for. Cohesion and decoupling say what the code looks like when it gets there.
+SOLID is not one of the sources. It's the vocabulary most people know, so I keep [a mapping to it](#solid-as-a-reference) to explain these principles to someone who thinks in SOLID. But it falls short of them.
 
 ## The principles
 
@@ -63,15 +60,22 @@ A quality attribute essential to maintainability.
 
 Not a separate principle: it's what emerges when all the others are in place.
 
-## SOLID and my principles
+## SOLID as a reference
 
-| SOLID | Goal | Principles that reach it |
-|---|---|---|
-| **S**ingle responsibility | One reason to change | Cohesion + Decoupling |
-| **O**pen/closed | Extend without modifying | Extensibility |
-| **L**iskov substitution | Safe substitution | Substitution |
-| **I**nterface segregation | Focused interfaces | Hierarchy + Specialization |
-| **D**ependency inversion | Depend on abstractions | Abstraction + Hierarchy |
+| SOLID | Closest principles |
+|---|---|
+| **S**ingle responsibility | Cohesion + Decoupling |
+| **O**pen/closed | Extensibility |
+| **L**iskov substitution | Substitution |
+| **I**nterface segregation | Hierarchy + Specialization |
+| **D**ependency inversion | Abstraction + Hierarchy |
+
+Where it falls short:
+
+- **It says nothing about readability.** Uniqueness, uniformity and minimization, the principles that make code easy to read, have no counterpart in SOLID.
+- **It says nothing about testability**, or about domain and technology vocabulary.
+- **It describes goals, not structure.** "One reason to change" says what to aim for, not what the code looks like when it gets there; cohesion and decoupling do.
+- **It's centred on classes and inheritance.** These principles apply to any module, in any paradigm.
 
 ## In practice
 
@@ -93,7 +97,7 @@ Robert C. Martin's *Clean Code* gives practical heuristics that support these pr
 
 ## Sources
 
-- Robert C. Martin, *Agile Software Development: Principles, Patterns, and Practices* (Prentice Hall, 2002), for SOLID.
-- Robert C. Martin, *Clean Code* (Prentice Hall, 2008).
 - Luis Fernández Muñoz, software design courses at the Universidad Politécnica de Madrid.
 - Kent Beck, *Tidy First?* (O'Reilly, 2023), for normalizing symmetries.
+- Robert C. Martin, *Agile Software Development: Principles, Patterns, and Practices* (Prentice Hall, 2002), for SOLID, as a reference.
+- Robert C. Martin, *Clean Code* (Prentice Hall, 2008).

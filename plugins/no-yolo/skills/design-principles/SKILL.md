@@ -1,11 +1,11 @@
 ---
 name: design-principles
-description: Applies the user's software design principles (readability, modularity, encapsulation, hierarchy, testability, and how they map to SOLID) when writing, reviewing or discussing code and design. Use when designing a module, reviewing code, discussing architecture or code quality, or when the user mentions design principles, SOLID, clean code or "mis principios".
+description: Applies the user's software design principles (readability, modularity, encapsulation, hierarchy, testability) when writing, reviewing or discussing code and design. Use when designing a module, reviewing code, discussing architecture or code quality, or when the user mentions design principles, SOLID, clean code or "mis principios".
 ---
 
 # Design principles
 
-The principles, their sources and their mapping to SOLID are in [principles.md](principles.md). Read it before designing or reviewing.
+The principles, their sources and how they relate to SOLID are in [principles.md](principles.md). Read it before designing or reviewing.
 
 ## When writing code
 
@@ -21,7 +21,7 @@ Go through the principles in order and report only what's off, each with where i
 4. **Relations:** hierarchy, domain and technology vocabulary, extensibility, generalization, specialization, substitution.
 5. **Testability:** if it's hard to test, say what in the design makes it so.
 
-Name the principle and, when it helps, the SOLID goal it serves. When a fix is a structural change, name the smell and the refactoring (see the `refactoring` skill).
+Name the principle. Mention the closest SOLID principle only when it helps someone who thinks in SOLID; the user's principles come first. When a fix is a structural change, name the smell and the refactoring (see the `refactoring` skill).
 
 ## When the user and the principles disagree
 
