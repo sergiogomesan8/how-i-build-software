@@ -5,7 +5,7 @@ description: Drives development with the double loop (a failing acceptance scena
 
 # TDD with the double loop and Tidy First
 
-The why is in [methodology.md](methodology.md) (section 4) and [tidy-first-and-refactoring.md](tidy-first-and-refactoring.md). Design decisions follow [principles.md](principles.md).
+When to tidy and how is in [tidy-first-and-refactoring.md](tidy-first-and-refactoring.md). Design decisions follow [principles.md](principles.md).
 
 ## Rules
 

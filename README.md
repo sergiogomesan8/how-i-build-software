@@ -1,6 +1,6 @@
 # How I build software
 
-How I develop software, and how I work with AI coding agents, in any project: my methodology, my design principles, and a Claude Code plugin that applies them.
+How I develop software, and how I work with AI coding agents, in any project: my principles, my practices, and a Claude Code plugin that applies them.
 
 Nothing here belongs to a specific project. Each project keeps its own conventions, and they win over these whenever they make sense.
 
@@ -8,7 +8,7 @@ Nothing here belongs to a specific project. Each project keeps its own conventio
 
 | Doc | What it covers |
 |---|---|
-| [Methodology](docs/methodology.md) | An iterative, progressive way of working based on XP: roles with an agent, the double loop, light spec-anchored SDD, thin slices, guides and sensors. |
+| [Specs that don't rot](docs/ai-assisted-development/spec-driven-development.md) | Why I don't keep a spec per change, and how executable scenarios keep the spec true. |
 | [Software design principles](docs/software-design/principles.md) | My principles (readability, modularity, encapsulation, hierarchy, testability), where they come from, and where SOLID falls short of them. |
 | [Tidy First and refactoring](docs/software-design/tidy-first-and-refactoring.md) | Refactor versus tidying, when to tidy first, and smells with their refactorings. |
 
@@ -38,6 +38,7 @@ Update it with `/plugin marketplace update how-i-build-software`, or turn on aut
 
 ## How this repo grows
 
+- Only what defines how I work comes in: ideas I hold as my own and apply day to day. What I'm still studying stays in my notes until then.
 - An idea comes in once I have applied it in a real project and it held up. Each doc links its sources.
 - A skill comes in once a procedure has repeated in my day-to-day.
 - Changes go through a pull request, like in any other project.

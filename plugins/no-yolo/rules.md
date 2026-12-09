@@ -1,6 +1,6 @@
 # Way of working
 
-These rules apply in every project. They come from an iterative, progressive methodology based on Extreme Programming: test-driven, with light, spec-anchored specs, in small vertical slices.
+These rules apply in every project. They come from how I work: test-driven, with executable specs, in small vertical slices.
 
 When the project's own instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`) define a convention, such as the commit format, branch names, the merge request template, the test style or the ticket system, **the project wins**, as long as it makes sense. If a convention looks wrong, propose changing it, with the reason; never change it on your own.
 
