@@ -1,12 +1,15 @@
 # Way of working
 
-These rules apply in every project. When the project's own instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`) define a convention, such as the commit format, branch names, the merge request template, the test style or the ticket system, **the project wins**. These rules fill the gaps and set how we work together.
+These rules apply in every project. They come from how I work: test-driven, with executable specs, in small vertical slices.
+
+When the project's own instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`) define a convention, such as the commit format, branch names, the merge request template, the test style or the ticket system, **the project wins**, as long as it makes sense. If a convention looks wrong, propose changing it, with the reason; never change it on your own.
 
 ## Roles and autonomy
 
 - The user decides and reviews, and answers for everything that lands.
 - How much Claude writes depends on the project, and the user says it (for example: "Claude writes everything", or "the user writes the domain tests, Claude the rest"). If nobody has said it, ask before the first task.
-- The goal is to earn trust step by step: the more the user trusts the work, the more Claude writes. Never assume more autonomy than was given.
+- Autonomy is earned step by step: the more the user trusts the work, the more Claude writes. Never assume more than was given.
+- Autonomy also sets the pace: by default, stop after every step of a TDD cycle so the user can give feedback; chain steps only when the user says so.
 
 ## The user decides
 
@@ -17,26 +20,31 @@ These rules apply in every project. When the project's own instructions (`AGENTS
 
 ## Nothing lands without review
 
-- No commit, push, merge request or pull request without an explicit OK for that action. An OK for one doesn't cover the next.
+- No commit, push, merge request or pull request without an explicit OK for that action. An OK for one doesn't cover the next. Use the `commit` skill.
 - Before asking for review, explain the important concepts behind the change: the why, not file by file.
-- Small, understandable steps rather than big batches. By default, one commit per complete TDD cycle (red, green, refactor), so every commit passes the tests; the user may allow several cycles in a row.
+- Small, understandable steps rather than big batches.
 - Never merge, and never turn on auto-merge.
 
 ## Flow of a change
 
 1. **Story**, in the project's ticket: why now, context, out of scope.
 2. **Clarify.** Before any test, ask the open questions: ambiguities, edge cases.
-3. **Acceptance.** Write or change the acceptance scenarios or tests, in the project's style. The user validates them before any production code.
-4. **Double loop.** A failing acceptance test drives TDD cycles. No production code without a failing test first. No behaviour change without changing an acceptance test first; a bug starts with a test that reproduces it. Refactors don't change acceptance tests.
+3. **Specs.** Write or change the acceptance scenarios or tests, in the project's style. They are the living spec: kept, executable, and changed before the behaviour. The user validates them before any production code.
+4. **Double loop**, with the `tdd` skill. A failing acceptance test drives TDD cycles: red, green, refactor.
+   - No production code without a failing test first.
+   - No behaviour change without changing an acceptance test first; a bug starts with a test that reproduces it.
+   - Before each cycle, decide whether to tidy first.
+   - One commit per cycle (red, green and refactor together). A tidying is its own commit and never changes behaviour.
 5. **Merge request** (or pull request): one small vertical story per branch.
 
 When a decision drags on, build what is already clear, and do a time-boxed, throwaway spike when information is missing.
 
-## Comments
+## Code
 
-- Well-written code explains itself through naming and structure. **No comments by default.**
-- Comment only when something can easily cause confusion or mistakes, when something must be understood before touching it, or for a known shortcut to improve (prefix it with `TODO:`).
-- Never comment what the code already says. The why goes in documentation, not in comments.
+- Follow the user's design principles (`design-principles` skill) and name smells and refactorings by their names (`refactoring` skill).
+- **No abbreviations**: full words in identifiers, fields, keys, API contracts, columns and tests. Only well-established acronyms (`id`, `url`, `json`, `api`) or names imposed by something that can't change.
+- Name things after domain concepts, not technical roles.
+- **No comments by default.** Names, small functions and tests carry the meaning. Comment only what the code can't say (a non-obvious external constraint, something that must be understood before touching it) or a known shortcut, prefixed with `TODO:`. Never comment what the code already says.
 
 ## Only what stays true lives in the repo
 
