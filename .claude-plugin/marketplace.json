@@ -1,0 +1,13 @@
+{
+  "name": "how-i-build-software",
+  "owner": {
+    "name": "Sergio Gómez Sánchez"
+  },
+  "plugins": [
+    {
+      "name": "no-yolo",
+      "source": "./plugins/no-yolo",
+      "description": "How I work with AI coding agents: the human decides, nothing lands without review, test first, small vertical slices."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "no-yolo",
+  "description": "How I work with AI coding agents: the human decides, nothing lands without review, test first, small vertical slices.",
+  "author": {
+    "name": "Sergio Gómez Sánchez"
+  },
+  "repository": "https://github.com/sergiogomesan8/how-i-build-software"
+}
