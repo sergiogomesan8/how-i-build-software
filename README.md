@@ -1,28 +1,29 @@
 # How I build software
 
-How I develop software with AI coding agents, in any project: the principles I follow, and a Claude Code plugin that applies them.
+How I develop software, and how I work with AI coding agents, in any project: my principles, my practices, and a Claude Code plugin that applies them.
 
-Nothing here belongs to a specific project. Each project keeps its own conventions, and they always win over these.
+Nothing here belongs to a specific project. Each project keeps its own conventions, and they win over these whenever they make sense.
 
-## Principles
+## Docs
 
-| Principle | In one line |
+| Doc | What it covers |
 |---|---|
-| The human decides | The agent presents options with trade-offs and a recommendation; it never decides silently. |
-| Nothing lands without review | Every commit, push and merge request needs an explicit OK, after the why has been explained. |
-| Earn autonomy | The agent writes more as trust grows, never more than it was given. |
-| Specs that run | The spec of a feature is its acceptance tests: kept, executable and changed before the behaviour. |
-| Test first, double loop | A failing acceptance test drives TDD cycles. No production code without a failing test. |
-| Small vertical slices | One story, one branch, one small merge request that works end to end. |
-| Only what stays true lives in the repo | Plans and notes rot and mislead the agent; they live in the ticket and the conversation. |
-| Progressive disclosure | A short instructions file as a map; details load only when the task needs them. |
-| Guides and sensors | Guide the agent before it acts, and check its work with tests, linters and reviews after. |
-| Code explains itself | No comments by default; the why goes in the docs. |
-| Skills from repetition | A procedure becomes a skill once it has repeated, not before. |
+| [Specs that don't rot](docs/ai-assisted-development/spec-driven-development.md) | Why I don't keep a spec per change, and how executable scenarios keep the spec true. |
+| [Software design principles](docs/software-design/principles.md) | My principles (readability, modularity, encapsulation, hierarchy, testability), where they come from, and where SOLID falls short of them. |
+| [Tidy First and refactoring](docs/software-design/tidy-first-and-refactoring.md) | Refactor versus tidying, when to tidy first, and smells with their refactorings. |
 
 ## The plugin: `no-yolo`
 
-It loads the working rules at the start of every session. Skills for the procedures that repeat in my day-to-day are added as they come up.
+It loads the working rules at the start of every session, and adds skills for the procedures that repeat in my day-to-day:
+
+| Skill | What it does |
+|---|---|
+| `tdd` | Drives the double loop: a failing scenario, then TDD cycles, deciding before each one whether to tidy first, and stopping after each step for feedback. |
+| `design-principles` | Applies my design principles when writing, reviewing or discussing code. |
+| `refactoring` | Names smells and applies refactorings and tidyings one small, safe step at a time. |
+| `commit` | Runs the project's checks, shows the change, proposes the message and asks before committing or pushing. |
+
+The skills read the docs above, so there's a single source for each idea.
 
 Install it once per machine, in Claude Code:
 
@@ -37,6 +38,7 @@ Update it with `/plugin marketplace update how-i-build-software`, or turn on aut
 
 ## How this repo grows
 
-- A principle comes in once I have applied it in a real project and it held up. Each one links its sources.
+- Only what defines how I work comes in: ideas I hold as my own and apply day to day. What I'm still studying stays in my notes until then.
+- An idea comes in once I have applied it in a real project and it held up. Each doc links its sources.
 - A skill comes in once a procedure has repeated in my day-to-day.
 - Changes go through a pull request, like in any other project.
