@@ -27,6 +27,15 @@ The scenarios are the spec, and they run:
 
 Because they run, they can't drift away from the code without someone noticing: if the system stops doing what a scenario says, the scenario fails. That's what makes them safe to keep, and what makes them documentation the agent can trust.
 
+## When the project doesn't run Gherkin
+
+Not every project has Cucumber or anything like it, and adding it is a team decision, not mine. There I still write the scenarios before any code, but **for the change, not for the repo**:
+
+- They live in the **merge request description**, next to the story, and die with it.
+- Each one becomes an **acceptance test in the project's style**, through the system's entry points, named after the scenario. That test is what stays.
+
+No scenario file is committed, so nothing is left in the repo to rot. What stays true is the test, and it proves itself every time it runs.
+
 ## Rules
 
 - **No behaviour change without changing a scenario first.** A new behaviour starts with a new scenario; a bug starts with a scenario that reproduces it.
