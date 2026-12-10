@@ -4,5 +4,6 @@
   "author": {
     "name": "Sergio Gómez Sánchez"
   },
-  "repository": "https://github.com/sergiogomesan8/how-i-build-software"
+  "repository": "https://github.com/sergiogomesan8/how-i-build-software",
+  "license": "MIT"
 }
