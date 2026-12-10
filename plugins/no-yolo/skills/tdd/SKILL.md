@@ -23,7 +23,7 @@ By default, **stop after every step** (the test, its failure, the code, the gree
 
 ## 1. Start: the outer loop
 
-Find or write the acceptance scenario for the story. In a project with executable scenarios, it's the scenario the story adds or changes; otherwise, the acceptance test in the project's style. Run it and show that it fails for the right reason.
+Find the acceptance scenario for the story; if there isn't one validated yet, follow the `specs` skill first. In a project with executable scenarios, it's the scenario the story adds or changes; otherwise, the acceptance test in the project's style. Run it and show that it fails for the right reason.
 
 Then present the plan and wait:
 

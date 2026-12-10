@@ -28,8 +28,8 @@ When the project's own instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`
 ## Flow of a change
 
 1. **Story**, in the project's ticket: why now, context, out of scope.
-2. **Clarify.** Before any test, ask the open questions: ambiguities, edge cases.
-3. **Specs.** Write or change the acceptance scenarios or tests, in the project's style. They are the living spec: kept, executable, and changed before the behaviour. The user validates them before any production code.
+2. **Clarify.** Before any test, ask the open questions: ambiguities, edge cases. They don't block: what's clear goes ahead, and what's in doubt waits, with no scenario and no code, until it's answered.
+3. **Specs**, with the `specs` skill. Write or change the acceptance scenarios before any code; the user validates them. If the project runs Gherkin, they live in the repo as the executable spec; if it doesn't, they live in the merge request and each becomes an acceptance test in the project's style. Never commit scenario files the project doesn't run.
 4. **Double loop**, with the `tdd` skill. A failing acceptance test drives TDD cycles: red, green, refactor.
    - No production code without a failing test first.
    - No behaviour change without changing an acceptance test first; a bug starts with a test that reproduces it.
