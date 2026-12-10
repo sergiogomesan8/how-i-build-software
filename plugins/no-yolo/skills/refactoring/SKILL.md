@@ -1,6 +1,7 @@
 ---
 name: refactoring
-description: Identifies code smells and applies named refactorings and tidyings safely, one small step at a time with the tests green. Use when tidying or refactoring code, in the refactor step of a TDD cycle, when deciding whether to tidy first, in code review, or when the user says refactor, tidy, smell, clean up, simplify, extract, inline, move or rename.
+description: >-
+  Identifies code smells and applies named refactorings and tidyings safely, one small step at a time with the tests green. Use when tidying or refactoring code, in the refactor step of a TDD cycle, when deciding whether to tidy first, in code review, or when the user says refactor, tidy, smell, clean up, simplify, extract, inline, move or rename.
 ---
 
 # Refactoring and tidying

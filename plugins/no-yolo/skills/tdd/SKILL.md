@@ -1,6 +1,7 @@
 ---
 name: tdd
-description: Drives development with the double loop (a failing acceptance scenario, then TDD cycles of red, green and refactor), deciding before each cycle whether to tidy first, and showing every step so the user can give feedback in the middle of the loop. Use when implementing a story or feature, fixing a bug, changing behaviour, or when the user says TDD, test first, tidy first, red green or double loop.
+description: >-
+  Drives development with the double loop (a failing acceptance scenario, then TDD cycles of red, green and refactor), deciding before each cycle whether to tidy first, and showing every step so the user can give feedback in the middle of the loop. Use when implementing a story or feature, fixing a bug, changing behaviour, or when the user says TDD, test first, tidy first, red green or double loop.
 ---
 
 # TDD with the double loop and Tidy First

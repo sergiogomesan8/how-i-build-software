@@ -1,6 +1,7 @@
 ---
 name: commit
-description: The workflow before every commit: run the project's checks, show the change for review, propose a message in the project's convention, confirm the branch and ask what to do (commit, commit and push, or skip). Use after a TDD cycle, a tidying, a fix or any change that's ready to be saved, or when the user says commit, push or "vamos a commitear".
+description: >-
+  The workflow before every commit: run the project's checks, show the change for review, propose a message in the project's convention, confirm the branch and ask what to do (commit, commit and push, or skip). Use after a TDD cycle, a tidying, a fix or any change that's ready to be saved, or when the user says commit, push or "vamos a commitear".
 ---
 
 # Commit
