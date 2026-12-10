@@ -1,6 +1,7 @@
 ---
 name: design-principles
-description: Applies the user's software design principles (readability, modularity, encapsulation, hierarchy, testability) when writing, reviewing or discussing code and design. Use when designing a module, reviewing code, discussing architecture or code quality, or when the user mentions design principles, SOLID, clean code or "mis principios".
+description: >-
+  Applies the user's software design principles (readability, modularity, encapsulation, hierarchy, testability) when writing, reviewing or discussing code and design. Use when designing a module, reviewing code, discussing architecture or code quality, or when the user mentions design principles, SOLID, clean code or "mis principios".
 ---
 
 # Design principles

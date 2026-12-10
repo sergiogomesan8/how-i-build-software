@@ -1,5 +1,6 @@
 {
   "name": "how-i-build-software",
+  "description": "How I develop software with AI coding agents: my principles, my practices, and a Claude Code plugin that applies them.",
   "owner": {
     "name": "Sergio Gómez Sánchez"
   },
