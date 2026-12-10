@@ -32,8 +32,6 @@ Install it once per machine, in Claude Code:
 /plugin install no-yolo@how-i-build-software
 ```
 
-The repository is private for now, so each machine needs git access to it (for example, `gh auth login` with an account that can read it).
-
 Update it with `/plugin marketplace update how-i-build-software`, or turn on auto-update for this marketplace in `/plugin`.
 
 ## How this repo grows
@@ -42,3 +40,7 @@ Update it with `/plugin marketplace update how-i-build-software`, or turn on aut
 - An idea comes in once I have applied it in a real project and it held up. Each doc links its sources.
 - A skill comes in once a procedure has repeated in my day-to-day.
 - Changes go through a pull request, like in any other project.
+
+## License
+
+[MIT](LICENSE).
