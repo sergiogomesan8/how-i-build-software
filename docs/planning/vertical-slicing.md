@@ -1,6 +1,6 @@
-# Vertical slicing and YAGNI
+# Vertical slicing
 
-How I split work so that each piece delivers something the user can check, and how I keep out whatever nobody needs yet.
+How I split work so that each piece delivers something the user can check, the most valuable first.
 
 ## Feature, story and task
 
@@ -30,6 +30,7 @@ No task is useful to the user on its own. The story is, once all three are merge
 - **Plan with features and stories, never with tasks.** Technical pieces hide what works and what's worth most. A story is split into tasks only once it's defined, as in Beck's Weekly Cycle: pick the stories first, then break them into tasks ([Beck, 2004](#sources)).
 - **Tasks may follow layers or components**: database, backend, frontend, mobile, infrastructure, design. What has to work end to end is the story, not each task.
 - **Tasks that come up along the way** are added to their story.
+- **Nothing ahead of need.** Stories and tasks cover what's needed now, never an imagined need ([YAGNI](../software-design/yagni.md)).
 
 ## Branches and merge requests
 
@@ -44,27 +45,7 @@ No task is useful to the user on its own. The story is, once all three are merge
 - **Many scenarios in one story are a sign that it still splits.**
 - Jeffries suggests splitting until each slice has a single acceptance test ([Jeffries, 2015](#sources)). I don't take it as a rule: a story that works end to end often needs tests in more than one component, and slices that thin turn into many near-empty tickets.
 
-## YAGNI
-
-*You aren't gonna need it.* I build only what the current story needs, never for a need that's only imagined, whoever proposes it, an AI agent included.
-
-Building something before it's needed has four costs ([Fowler, 2015](#sources)):
-
-| Cost | What it is |
-|---|---|
-| **Building it** | The effort to analyse, write and test it. |
-| **Delay** | What's needed now waits while it gets built. |
-| **Carrying it** | Its complexity slows down every other change, whether it's used or not. |
-| **Repairing it** | When the guess was wrong, which is common, it has to be redone or removed. |
-
-Even a right guess pays the delay and the carrying.
-
-- **It limits what gets added**: code, infrastructure, settings, docs, tickets. Never tests or refactoring.
-- **It only works because change stays cheap.** Tests, refactoring and continuous integration are what make building it later affordable. Without them, waiting gets expensive.
-- **In code, it's my principle of minimization** ([design principles](../software-design/principles.md#readability-legibilidad)): if it can't be justified now, it goes.
-
 ## Sources
 
 - Kent Beck with Cynthia Andres, *Extreme Programming Explained: Embrace Change*, 2nd edition (Addison-Wesley, 2004): the *Stories* and *Weekly Cycle* practices.
 - Ron Jeffries, *The Nature of Software Development* (Pragmatic Bookshelf, 2015), and [*Slicing, Estimation, Trimming*](https://www.ronjeffries.com/articles/015-jul/slicing/) (2015).
-- Martin Fowler, [*Yagni*](https://martinfowler.com/bliki/Yagni.html) (martinfowler.com, 2015).

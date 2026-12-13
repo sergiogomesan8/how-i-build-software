@@ -1,0 +1,1 @@
+../../../../docs/software-design/yagni.md
