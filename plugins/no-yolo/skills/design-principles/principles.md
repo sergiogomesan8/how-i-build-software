@@ -1,1 +1,0 @@
-../../../../docs/software-design/principles.md

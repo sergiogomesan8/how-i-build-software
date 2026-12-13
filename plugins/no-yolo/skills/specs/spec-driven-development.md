@@ -1,1 +1,0 @@
-../../../../docs/ai-assisted-development/spec-driven-development.md
