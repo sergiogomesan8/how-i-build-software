@@ -10,7 +10,7 @@ Nothing here belongs to a specific project. Each project keeps its own conventio
 |---|---|
 | [Specs that don't rot](docs/ai-assisted-development/spec-driven-development.md) | Why I don't keep a spec per change, how executable scenarios keep the spec true, and what I do when a project doesn't run them. |
 | [Vertical slicing](docs/planning/vertical-slicing.md) | How I split a feature into stories and a story into tasks, what goes first, and one merge request per task. |
-| [Software design principles](docs/software-design/principles.md) | My principles (readability, modularity, encapsulation, hierarchy, testability), where they come from, and where SOLID falls short of them. |
+| [Software design principles](docs/software-design/principles.md) | My principles (readability, modularity, encapsulation, hierarchy, testability), where they come from, how Beck's rules of simple design map onto them, and where SOLID falls short of them. |
 | [YAGNI](docs/software-design/yagni.md) | Why I build nothing ahead of need, the four costs of doing it, and why it only works when change stays cheap. |
 | [Tidy First and refactoring](docs/software-design/tidy-first-and-refactoring.md) | Refactor versus tidying, each tidying, when and how to tidy, coupling and cohesion, and smells with their refactorings. |
 

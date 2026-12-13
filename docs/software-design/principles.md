@@ -9,7 +9,7 @@ The goals are **readability** and **maintainability**. Every other principle ser
 1. **Luis Fernández Muñoz**, my professor at the Universidad Politécnica de Madrid. His principles are the backbone of mine, and their original Spanish names appear in brackets.
 2. **My own practice**, which adds Kent Beck's rule of symmetry and treats testability as a first-class concern.
 
-SOLID is not one of the sources. It's the vocabulary most people know, so I keep [a mapping to it](#solid-as-a-reference) to explain these principles to someone who thinks in SOLID. But it falls short of them.
+SOLID is not one of the sources. It's the vocabulary most people know, so I keep [a mapping to it](#solid-as-a-reference) to explain these principles to someone who thinks in SOLID. But it falls short of them. Kent Beck's rules of simple design aren't a source either, but they're much closer to mine, so I keep [a mapping to them](#becks-rules-of-simple-design) too.
 
 ## The principles
 
@@ -77,6 +77,21 @@ Where it falls short:
 - **It describes goals, not structure.** "One reason to change" says what to aim for, not what the code looks like when it gets there; cohesion and decoupling do.
 - **It's centred on classes and inheritance.** These principles apply to any module, in any paradigm.
 
+## Beck's rules of simple design
+
+Kent Beck's four rules of simple design, in priority order ([Fowler, 2015](#sources)), map almost one to one onto my principles:
+
+| Rule | Closest principles |
+|---|---|
+| **Passes the tests** | Testability |
+| **Reveals intention** | Readability |
+| **No duplication** | Uniqueness |
+| **Fewest elements** | Minimization |
+
+- **Passing the tests comes first.** The order of the next two matters little: they refine each other.
+- **Fewest elements is [YAGNI](yagni.md) in code**: nothing the other three rules don't need.
+- **They cover what SOLID misses**, readability and testability, but say little about modularity and encapsulation, which SOLID does cover.
+
 ## In practice
 
 The rules I apply every time I write or review code:
@@ -100,4 +115,5 @@ Robert C. Martin's *Clean Code* gives practical heuristics that support these pr
 - Luis Fernández Muñoz, software design courses at the Universidad Politécnica de Madrid.
 - Kent Beck, *Tidy First?* (O'Reilly, 2023), for normalizing symmetries.
 - Robert C. Martin, *Agile Software Development: Principles, Patterns, and Practices* (Prentice Hall, 2002), for SOLID, as a reference.
+- Martin Fowler, [*BeckDesignRules*](https://martinfowler.com/bliki/BeckDesignRules.html) (martinfowler.com, 2015), for Beck's rules of simple design, as a reference.
 - Robert C. Martin, *Clean Code* (Prentice Hall, 2008).
