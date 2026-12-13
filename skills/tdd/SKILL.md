@@ -6,7 +6,7 @@ description: >-
 
 # TDD with the double loop and Tidy First
 
-When to tidy and how is in [tidy-first-and-refactoring.md](tidy-first-and-refactoring.md). Design decisions follow [principles.md](principles.md).
+When to tidy and how is in [tidy-first-and-refactoring.md](../../docs/software-design/tidy-first-and-refactoring.md). Design decisions follow [principles.md](../../docs/software-design/principles.md).
 
 ## Rules
 
@@ -42,7 +42,7 @@ The user may reorder, add or remove cycles.
 
 ## 2. Before each cycle: tidy first?
 
-Look at the code the cycle will touch and decide, using the table in [tidy-first-and-refactoring.md](tidy-first-and-refactoring.md):
+Look at the code the cycle will touch and decide, using the table in [tidy-first-and-refactoring.md](../../docs/software-design/tidy-first-and-refactoring.md):
 
 ```
 ### Cycle N — Tidy first?

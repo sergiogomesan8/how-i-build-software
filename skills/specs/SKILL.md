@@ -6,7 +6,7 @@ description: >-
 
 # Specs: story, questions, scenarios
 
-The why is in [spec-driven-development.md](spec-driven-development.md). This skill covers everything before the first line of code; then the `tdd` skill takes over.
+The why is in [spec-driven-development.md](../../docs/ai-assisted-development/spec-driven-development.md). This skill covers everything before the first line of code; then the `tdd` skill takes over.
 
 ## 0. Which mode
 

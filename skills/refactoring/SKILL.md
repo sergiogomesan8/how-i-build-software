@@ -6,7 +6,7 @@ description: >-
 
 # Refactoring and tidying
 
-The vocabulary, the tidy-first decision, the smells table and the rules are in [tidy-first-and-refactoring.md](tidy-first-and-refactoring.md). Read it before proposing a structural change.
+The vocabulary, the tidy-first decision, the smells table and the rules are in [tidy-first-and-refactoring.md](../../docs/software-design/tidy-first-and-refactoring.md). Read it before proposing a structural change.
 
 ## Procedure
 

@@ -6,7 +6,7 @@ description: >-
 
 # Design principles
 
-The principles, their sources and how they relate to SOLID are in [principles.md](principles.md). Read it before designing or reviewing.
+The principles, their sources and how they relate to SOLID are in [principles.md](../../docs/software-design/principles.md). Read it before designing or reviewing.
 
 ## When writing code
 

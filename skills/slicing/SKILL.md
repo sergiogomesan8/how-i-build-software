@@ -6,7 +6,7 @@ description: >-
 
 # Slicing: features, stories and tasks
 
-The model, the rules and the why are in [vertical-slicing.md](vertical-slicing.md), and what not to build is in [yagni.md](yagni.md). Read both before splitting.
+The model, the rules and the why are in [vertical-slicing.md](../../docs/planning/vertical-slicing.md), and what not to build is in [yagni.md](../../docs/software-design/yagni.md). Read both before splitting.
 
 Tickets go where the project keeps them; if that isn't clear, ask. Never create, change or close a ticket without the user's OK.
 
