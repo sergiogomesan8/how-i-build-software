@@ -64,11 +64,11 @@ A bug starts here too: a scenario that reproduces it.
 
 Present the scenarios, and the questions still open, and wait for the user's OK. Code is written only for validated scenarios: what we write is what gets built, and nothing else. If something changes, go back to step 2 or 3.
 
-## 5. Hand over to `tdd`
+## 5. Hand over to `slicing` and `tdd`
 
 Each scenario becomes the first failing test of the outer loop:
 
 - **Living scenarios**: its step definitions.
 - **Scenarios for the change**: an acceptance test in the project's style, through the system's entry points, named after the scenario.
 
-Then follow the `tdd` skill.
+Then split the story into tasks with the `slicing` skill, and follow the `tdd` skill in each task.

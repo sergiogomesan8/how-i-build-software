@@ -25,17 +25,23 @@ When the project's own instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`
 - Small, understandable steps rather than big batches.
 - Never merge, and never turn on auto-merge.
 
+## Splitting work and YAGNI
+
+- **Plan with features and stories, never with tasks.** A story is a vertical slice of a feature: behaviour the user can use and check, working end to end. The most valuable first; what's worth little is dropped. A story is split into tasks only once it's defined. Use the `slicing` skill.
+- **YAGNI.** Build only what the current story needs, never for a need that's only imagined, whoever proposes it, Claude included. It limits what gets added (code, infrastructure, settings, docs, tickets), never tests or refactoring.
+
 ## Flow of a change
 
-1. **Story**, in the project's ticket: why now, context, out of scope.
+1. **Story**, a vertical slice of a feature (`slicing` skill), in the project's ticket: why now, context, out of scope.
 2. **Clarify.** Before any test, ask the open questions: ambiguities, edge cases. They don't block: what's clear goes ahead, and what's in doubt waits, with no scenario and no code, until it's answered.
 3. **Specs**, with the `specs` skill. Write or change the acceptance scenarios before any code; the user validates them. If the project runs Gherkin, they live in the repo as the executable spec; if it doesn't, they live in the merge request and each becomes an acceptance test in the project's style. Never commit scenario files the project doesn't run.
-4. **Double loop**, with the `tdd` skill. A failing acceptance test drives TDD cycles: red, green, refactor.
+4. **Tasks.** Once the story is defined, split it into tasks with the `slicing` skill: one change in one component each.
+5. **Double loop**, with the `tdd` skill, in each task. A failing acceptance test drives TDD cycles: red, green, refactor.
    - No production code without a failing test first.
    - No behaviour change without changing an acceptance test first; a bug starts with a test that reproduces it.
    - Before each cycle, decide whether to tidy first.
    - One commit per cycle (red, green and refactor together). A tidying is its own commit and never changes behaviour.
-5. **Merge request** (or pull request): one small vertical story per branch.
+6. **Merge request** (or pull request): one task, one branch, one merge request. A merge request never closes a story: the story closes when all its tasks are merged and its acceptance tests pass.
 
 When a decision drags on, build what is already clear, and do a time-boxed, throwaway spike when information is missing.
 

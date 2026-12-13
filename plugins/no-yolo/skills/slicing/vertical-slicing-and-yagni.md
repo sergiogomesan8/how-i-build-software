@@ -1,0 +1,1 @@
+../../../../docs/planning/vertical-slicing-and-yagni.md

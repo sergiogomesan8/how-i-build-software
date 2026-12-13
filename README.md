@@ -9,6 +9,7 @@ Nothing here belongs to a specific project. Each project keeps its own conventio
 | Doc | What it covers |
 |---|---|
 | [Specs that don't rot](docs/ai-assisted-development/spec-driven-development.md) | Why I don't keep a spec per change, how executable scenarios keep the spec true, and what I do when a project doesn't run them. |
+| [Vertical slicing and YAGNI](docs/planning/vertical-slicing-and-yagni.md) | How I split a feature into stories and a story into tasks, what goes first, and why nothing gets built ahead of need. |
 | [Software design principles](docs/software-design/principles.md) | My principles (readability, modularity, encapsulation, hierarchy, testability), where they come from, and where SOLID falls short of them. |
 | [Tidy First and refactoring](docs/software-design/tidy-first-and-refactoring.md) | Refactor versus tidying, when to tidy first, and smells with their refactorings. |
 
@@ -18,6 +19,7 @@ It loads the working rules at the start of every session, and adds skills for th
 
 | Skill | What it does |
 |---|---|
+| `slicing` | Splits a feature into vertical stories, the most valuable first, and a defined story into tasks, one merge request each. Leaves out whatever the current story doesn't need. |
 | `specs` | Before any code: the story, the open questions and the acceptance scenarios, validated. Kept in the repo when the project runs Gherkin; only in the merge request when it doesn't. |
 | `tdd` | Drives the double loop: a failing scenario, then TDD cycles, deciding before each one whether to tidy first, and stopping after each step for feedback. |
 | `design-principles` | Applies my design principles when writing, reviewing or discussing code. |
