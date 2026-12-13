@@ -15,7 +15,7 @@ Look at how the project tests behaviour:
 | Mode | When | Where the scenarios live | What stays after the merge |
 |---|---|---|---|
 | **Living scenarios** | The project runs Gherkin (Cucumber or an equivalent) | `.feature` files in the repo | The scenarios, as executable specs |
-| **Scenarios for the change** | The project doesn't run Gherkin | The merge request description, under *Scenarios* | The acceptance tests written from them; the scenario text dies with the merge request |
+| **Scenarios for the change** | The project doesn't run Gherkin | The story's ticket, under *Scenarios*; each merge request lists the ones its task makes pass | The acceptance tests written from them; the scenario text dies with the story |
 
 In the second mode, **no scenario file is ever committed**. If the mode isn't clear, ask.
 
@@ -45,7 +45,7 @@ Write them in Gherkin, in either mode:
 - **One behaviour per scenario**, with concrete values.
 - **Each rule of the story gets its examples**: the normal case, the edge cases and the errors agreed in step 2.
 - **Living scenarios**: one `.feature` file per capability of the system, not per story, in the project's specs folder. `Feature` (the capability) → `Rule` (a domain rule) → `Scenario` (an example). Change existing scenarios rather than adding duplicates.
-- **Scenarios for the change**: the same structure, in a `gherkin` block in the merge request description.
+- **Scenarios for the change**: the same structure, in a `gherkin` block in the story's ticket. Each merge request lists the scenarios its task makes pass.
 
 ```gherkin
 Feature: <capability>
@@ -64,11 +64,11 @@ A bug starts here too: a scenario that reproduces it.
 
 Present the scenarios, and the questions still open, and wait for the user's OK. Code is written only for validated scenarios: what we write is what gets built, and nothing else. If something changes, go back to step 2 or 3.
 
-## 5. Hand over to `tdd`
+## 5. Hand over to `slicing` and `tdd`
 
 Each scenario becomes the first failing test of the outer loop:
 
 - **Living scenarios**: its step definitions.
 - **Scenarios for the change**: an acceptance test in the project's style, through the system's entry points, named after the scenario.
 
-Then follow the `tdd` skill.
+Then split the story into tasks with the `slicing` skill, and follow the `tdd` skill in each task.
