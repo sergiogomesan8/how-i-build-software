@@ -20,7 +20,7 @@ It loads the working rules at the start of every session, and adds skills for th
 | Skill | What it does |
 |---|---|
 | `slicing` | Splits a feature into vertical stories, the most valuable first, and a defined story into tasks, one merge request each. Leaves out whatever the current story doesn't need. |
-| `specs` | Before any code: the story, the open questions and the acceptance scenarios, validated. Kept in the repo when the project runs Gherkin; only in the merge request when it doesn't. |
+| `specs` | Before any code: the story, the open questions and the acceptance scenarios, validated. Kept in the repo when the project runs Gherkin; only in the story's ticket when it doesn't. |
 | `tdd` | Drives the double loop: a failing scenario, then TDD cycles, deciding before each one whether to tidy first, and stopping after each step for feedback. |
 | `design-principles` | Applies my design principles when writing, reviewing or discussing code. |
 | `refactoring` | Names smells and applies refactorings and tidyings one small, safe step at a time. |

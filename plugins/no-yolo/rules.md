@@ -34,7 +34,7 @@ When the project's own instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`
 
 1. **Story**, a vertical slice of a feature (`slicing` skill), in the project's ticket: why now, context, out of scope.
 2. **Clarify.** Before any test, ask the open questions: ambiguities, edge cases. They don't block: what's clear goes ahead, and what's in doubt waits, with no scenario and no code, until it's answered.
-3. **Specs**, with the `specs` skill. Write or change the acceptance scenarios before any code; the user validates them. If the project runs Gherkin, they live in the repo as the executable spec; if it doesn't, they live in the merge request and each becomes an acceptance test in the project's style. Never commit scenario files the project doesn't run.
+3. **Specs**, with the `specs` skill. Write or change the acceptance scenarios before any code; the user validates them. If the project runs Gherkin, they live in the repo as the executable spec; if it doesn't, they live in the story's ticket, each merge request lists the ones its task makes pass, and each scenario becomes an acceptance test in the project's style. Never commit scenario files the project doesn't run.
 4. **Tasks.** Once the story is defined, split it into tasks with the `slicing` skill: one change in one component each.
 5. **Double loop**, with the `tdd` skill, in each task. A failing acceptance test drives TDD cycles: red, green, refactor.
    - No production code without a failing test first.

@@ -15,7 +15,7 @@ Look at how the project tests behaviour:
 | Mode | When | Where the scenarios live | What stays after the merge |
 |---|---|---|---|
 | **Living scenarios** | The project runs Gherkin (Cucumber or an equivalent) | `.feature` files in the repo | The scenarios, as executable specs |
-| **Scenarios for the change** | The project doesn't run Gherkin | The merge request description, under *Scenarios* | The acceptance tests written from them; the scenario text dies with the merge request |
+| **Scenarios for the change** | The project doesn't run Gherkin | The story's ticket, under *Scenarios*; each merge request lists the ones its task makes pass | The acceptance tests written from them; the scenario text dies with the story |
 
 In the second mode, **no scenario file is ever committed**. If the mode isn't clear, ask.
 
@@ -45,7 +45,7 @@ Write them in Gherkin, in either mode:
 - **One behaviour per scenario**, with concrete values.
 - **Each rule of the story gets its examples**: the normal case, the edge cases and the errors agreed in step 2.
 - **Living scenarios**: one `.feature` file per capability of the system, not per story, in the project's specs folder. `Feature` (the capability) → `Rule` (a domain rule) → `Scenario` (an example). Change existing scenarios rather than adding duplicates.
-- **Scenarios for the change**: the same structure, in a `gherkin` block in the merge request description.
+- **Scenarios for the change**: the same structure, in a `gherkin` block in the story's ticket. Each merge request lists the scenarios its task makes pass.
 
 ```gherkin
 Feature: <capability>

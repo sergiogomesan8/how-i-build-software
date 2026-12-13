@@ -16,7 +16,7 @@ Two kinds of document, with different lifetimes:
 
 | Document | What it says | Lives in | Lifetime |
 |---|---|---|---|
-| **The story** | Why this change, now: why, context, out of scope, open questions and their answers. Half a page at most. | The ticket | Dies when the change is merged |
+| **The story** | Why this change, now: why, context, out of scope, open questions and their answers. Half a page at most. | The ticket | Dies when the story is closed |
 | **The scenarios** | How the system behaves, in the language of the domain | The repo, as executable acceptance tests | As long as the behaviour exists |
 
 The scenarios are the spec, and they run:
@@ -31,7 +31,7 @@ Because they run, they can't drift away from the code without someone noticing: 
 
 Not every project has Cucumber or anything like it, and adding it is a team decision, not mine. There I still write the scenarios before any code, but **for the change, not for the repo**:
 
-- They live in the **merge request description**, next to the story, and die with it.
+- They live in the **story's ticket**, next to the story, and die with it. A story can take several merge requests, so each one lists the scenarios its task makes pass.
 - Each one becomes an **acceptance test in the project's style**, through the system's entry points, named after the scenario. That test is what stays.
 
 No scenario file is committed, so nothing is left in the repo to rot. What stays true is the test, and it proves itself every time it runs.
