@@ -22,7 +22,21 @@ If a check fails, fix it and run them all again. Only go on when everything pass
 
 ## 3. Propose the message
 
-The project's convention if it has one; otherwise [Conventional Commits](https://www.conventionalcommits.org): `type(scope): description`, with `feat`, `fix`, `refactor`, `test`, `docs`, `chore`…
+The project's convention if it has one; otherwise [Conventional Commits](https://www.conventionalcommits.org): `type(scope): description`, with one of these types:
+
+| Type | When |
+|---|---|
+| `feat` | New behaviour for the user. |
+| `fix` | A bug fix. |
+| `refactor` | A structure change that doesn't change behaviour, such as a tidying. |
+| `test` | Adds or changes tests only, without touching production code. |
+| `docs` | Documentation only: README, docs, comments. |
+| `style` | Formatting only: whitespace, indentation, semicolons. |
+| `perf` | Makes it faster or lighter, without changing behaviour. |
+| `build` | The build system or dependencies. |
+| `ci` | The CI configuration. |
+| `chore` | Other maintenance: configuration, scripts. |
+| `revert` | Reverts an earlier commit. |
 
 - Describe the intent, not the implementation. What's obvious from the diff doesn't go in the message.
 - A TDD cycle is usually `feat:` or `fix:`; a tidying is `refactor:`.
