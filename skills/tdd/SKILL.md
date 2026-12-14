@@ -13,7 +13,7 @@ When to tidy and how is in [tidy-first-and-refactoring.md](../../docs/software-d
 - **No production code without a failing test first.**
 - **One behaviour per cycle.** Two unrelated assertions mean two cycles.
 - **Show before writing.** Every test and every change appears in the chat before it's written.
-- **Run the tests after every change**, behaviour or structure.
+- **Run the tests after every change**, behaviour or structure, plus any other fast check the project has (linter, type checker), so a mistake shows up as early as possible.
 - **One commit per cycle** (red, green and refactor together). **One commit per tidying**, and a tidying never changes behaviour or test expectations.
 - **Nothing is committed without the user's OK.** Propose the commit as soon as a cycle or a tidying is green and reviewed; don't pile up uncommitted work.
 

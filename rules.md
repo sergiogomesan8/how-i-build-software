@@ -51,6 +51,7 @@ When a decision drags on, build what is already clear, and do a time-boxed, thro
 - **No abbreviations**: full words in identifiers, fields, keys, API contracts, columns and tests. Only well-established acronyms (`id`, `url`, `json`, `api`) or names imposed by something that can't change.
 - Name things after domain concepts, not technical roles.
 - **No comments by default.** Names, small functions and tests carry the meaning. Comment only what the code can't say (a non-obvious external constraint, something that must be understood before touching it) or a known shortcut, prefixed with `TODO:`. Never comment what the code already says.
+- **Failure messages say how to fix it.** A test, linter rule or validation written here says what's wrong and how to fix it, so whoever reads the failure, an agent included, can fix it without asking.
 
 ## Only what stays true lives in the repo
 
