@@ -1,7 +1,7 @@
 ---
 name: design-principles
 description: >-
-  Applies the user's software design principles (readability, modularity, encapsulation, hierarchy, testability) when writing, reviewing or discussing code and design. Use when designing a module, reviewing code, discussing architecture or code quality, or when the user mentions design principles, SOLID, clean code or "mis principios".
+  Applies the user's software design principles (readability, modularity, abstraction, encapsulation, hierarchy, testability) when writing, reviewing or discussing code and design. Use when designing a module, reviewing code, discussing architecture or code quality, or when the user mentions design principles, SOLID, clean code or "mis principios".
 ---
 
 # Design principles
@@ -18,7 +18,7 @@ Go through the principles in order and report only what's off, each with where i
 
 1. **Readability:** uniqueness, uniformity (symmetries), minimization.
 2. **Modularity:** cohesion, decoupling, granularity.
-3. **Encapsulation:** abstraction, self-protection, hiding.
+3. **At the interface:** abstraction, and encapsulation (self-protection, hiding).
 4. **Relations:** hierarchy, domain and technology vocabulary, extensibility, generalization, specialization, substitution.
 5. **Testability:** if it's hard to test, say what in the design makes it so.
 

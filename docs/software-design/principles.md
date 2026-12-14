@@ -31,13 +31,14 @@ Separate modules for each concern, connected through their interfaces.
 - **Decoupling (Desacoplamiento).** It depends on a small set of collaborator interfaces.
 - **Granularity (Granularidad).** It is small in every dimension: function length, class size, file size.
 
-**At its interface (encapsulation):**
+**At its interface, for decoupling:**
 
 - **Abstraction (Abstracción).** The interface offers only the behaviour that's essential to use it.
-- **Self-protection (Autoprotección).** It guards against misuse at its boundary: guard clauses, validation, pattern matching.
-- **Hiding (Ocultación).** Every implementation detail that isn't essential to use it stays hidden.
+- **Encapsulation (Encapsulamiento):**
+  - **Self-protection (Autoprotección).** It guards against misuse at its boundary: guard clauses, validation, pattern matching.
+  - **Hiding (Ocultación).** Every implementation detail that isn't essential to use it stays hidden.
 
-**Between modules:**
+**Between modules, for cohesion:**
 
 - **Hierarchy (Jerarquización).** Modules and classes are organized in hierarchies that make the system easier to understand.
 - **Domain (Dominio).** Names and structures reflect the vocabulary of the business (analysis).
@@ -67,7 +68,7 @@ Not a separate principle: it's what emerges when all the others are in place.
 | **S**ingle responsibility | Cohesion + Decoupling |
 | **O**pen/closed | Extensibility |
 | **L**iskov substitution | Substitution |
-| **I**nterface segregation | Hierarchy + Specialization |
+| **I**nterface segregation | Abstraction + Hierarchy |
 | **D**ependency inversion | Abstraction + Hierarchy |
 
 Where it falls short:
