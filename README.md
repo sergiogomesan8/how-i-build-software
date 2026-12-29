@@ -26,6 +26,7 @@ It loads the working rules at the start of every session, and adds skills for th
 | `design-principles` | Applies my design principles when writing, reviewing or discussing code. |
 | `refactoring` | Names smells and applies refactorings and tidyings one small, safe step at a time. |
 | `commit` | Runs the project's checks, shows the change, proposes the message and asks before committing or pushing. |
+| `merge-request` | Checks the branch is ready, looks for stale docs, proposes where to split, writes the title and description, and asks before pushing and opening it. |
 
 The skills read the docs above, so there's a single source for each idea.
 

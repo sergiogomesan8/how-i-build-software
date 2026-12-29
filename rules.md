@@ -41,7 +41,7 @@ When the project's own instructions (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`
    - No behaviour change without changing an acceptance test first; a bug starts with a test that reproduces it.
    - Before each cycle, decide whether to tidy first.
    - One commit per cycle (red, green and refactor together). A tidying is its own commit and never changes behaviour.
-6. **Merge request** (or pull request): a task has one or more, each with its own branch and one meaningful change, split by what the change does and not by its number of lines. The last one closes the task. A merge request never closes a story: the story closes when all its tasks are merged and its acceptance tests pass.
+6. **Merge request** (or pull request): a task has one or more, each with its own branch and one meaningful change, split by what the change does and not by its number of lines. The last one closes the task. A merge request never closes a story: the story closes when all its tasks are merged and its acceptance tests pass. Use the `merge-request` skill.
 
 When a decision drags on, build what is already clear, and do a time-boxed, throwaway spike when information is missing.
 
