@@ -1,7 +1,7 @@
 ---
 name: slicing
 description: >-
-  Splits work the way the user plans it: a feature into vertical stories, the most valuable first, and a defined story into tasks, one merge request each, leaving out whatever the current story doesn't need (YAGNI). Use when planning a feature or a big piece of work, ordering or trimming stories, breaking a story into tasks, before creating tickets, or when the user mentions a feature, epic, story, task, slice, slicing, YAGNI, "partir" or "dividir".
+  Splits work the way the user plans it: a feature into vertical stories, the most valuable first, and a defined story into tasks, each with one or more small merge requests, leaving out whatever the current story doesn't need (YAGNI). Use when planning a feature or a big piece of work, ordering or trimming stories, breaking a story into tasks, before creating tickets, or when the user mentions a feature, epic, story, task, slice, slicing, YAGNI, "partir" or "dividir".
 ---
 
 # Slicing: features, stories and tasks
@@ -40,7 +40,7 @@ The user decides the order and may merge, split or drop stories. Don't split the
 
 When the story has its validated scenarios, look at how many there are: many scenarios are a sign that it still splits, so propose that first. Otherwise split it into tasks:
 
-- **One task, one change in one component**: what one merge request does.
+- **One task, one change in one component.** It can take several merge requests.
 - **Tasks may follow layers or components** (database, backend, frontend, mobile, infrastructure, design). The story has to work end to end; each task on its own doesn't.
 - **Every story has at least one task.**
 
@@ -51,7 +51,7 @@ Tasks:
 2. <…>
 ```
 
-Wait for the OK. Then each task gets its own branch and merge request, and the `tdd` skill drives it. A task that comes up along the way is proposed and added to its story.
+Wait for the OK. Then the `tdd` skill drives each task, in one or more merge requests, each with its own branch: propose where to split when the change holds more than one behaviour or meaningful change. A task that comes up along the way is proposed and added to its story.
 
 Propose closing the story only when all its tasks are merged and its acceptance tests pass.
 

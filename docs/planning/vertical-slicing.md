@@ -8,7 +8,7 @@ How I split work so that each piece delivers something the user can check, the m
 |---|---|---|
 | **Feature** | Something big the product should offer. | A ticket |
 | **Story** | A vertical slice of a feature: behaviour the user can use and check, working end to end. | A child ticket of its feature |
-| **Task** | One change in one component: what one merge request does. | A sub-ticket of its story |
+| **Task** | One change in one component, in one or more merge requests. | A sub-ticket of its story |
 
 Where the tickets live is up to each project.
 
@@ -34,7 +34,10 @@ No task is useful to the user on its own. The story is, once all three are merge
 
 ## Branches and merge requests
 
-- **One task, one branch, one merge request.**
+- **A task has one or more merge requests**, each with its own branch. One is enough when the change is small; many small ones beat a very large one, because each is easier to understand and to revert.
+- **Split by what the change does to the code, not by its number of lines.** Each merge request brings one behaviour or one meaningful change. A piece that says nothing on its own goes with the change it belongs to. When in doubt, split.
+- **Each one leaves the main branch with its tests passing.** An acceptance test lands with the merge request that makes it pass.
+- **The last one closes the task**; the ones before it only mention it.
 - **Every story has at least one task**, so a merge request never closes a story.
 - **A story is closed** when all its tasks are merged and its acceptance tests pass.
 - **A task without a story** is the exception, for work that isn't product behaviour.
