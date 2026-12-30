@@ -50,6 +50,7 @@ When a decision drags on, build what is already clear, and do a time-boxed, thro
 - Follow the user's design principles (`design-principles` skill) and name smells and refactorings by their names (`refactoring` skill).
 - **No abbreviations**: full words in identifiers, fields, keys, API contracts, columns and tests. Only well-established acronyms (`id`, `url`, `json`, `api`) or names imposed by something that can't change.
 - Name things after domain concepts, not technical roles.
+- **Ubiquitous language.** One word per concept, the same in conversation, tickets, scenarios, API and code. Before introducing a new word, check whether the project already has one for it. Choosing the right word matters, so the user decides it: when a concept has no word yet, or two words mean the same, stop, propose the options with a recommendation and let the user choose.
 - **No comments by default.** Names, small functions and tests carry the meaning. Comment only what the code can't say (a non-obvious external constraint, something that must be understood before touching it) or a known shortcut, prefixed with `TODO:`. Never comment what the code already says.
 - **Failure messages say how to fix it.** A test, linter rule or validation written here says what's wrong and how to fix it, so whoever reads the failure, an agent included, can fix it without asking.
 
