@@ -1,0 +1,127 @@
+<style>
+.diff-box{border:0.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-2);overflow:hidden;margin-bottom:12px}
+.diff-box table{border-collapse:collapse;font-family:var(--font-mono);font-size:12px;line-height:1.6;width:100%;table-layout:fixed}
+.diff-box td{padding:0 8px;white-space:pre-wrap;word-break:break-all;vertical-align:top;color:var(--text-primary);border:0}
+.diff-box td.number{color:var(--text-muted);text-align:right;user-select:none;padding:0 6px}
+.diff-box .added{background:var(--bg-success)}
+.diff-box .removed{background:var(--bg-danger)}
+.diff-box .empty{background:var(--bg-neutral)}
+.diff-box .hunk{background:var(--bg-accent);color:var(--text-secondary)}
+</style>
+<h2 class="sr-only">{{SUMMARY}}</h2>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px">
+<button id="single" aria-pressed="true">Single page</button>
+<button id="split" aria-pressed="false">Split</button>
+</div>
+<div id="files"></div>
+<script type="text/plain" id="source">
+{{DIFF}}
+</script>
+<script>
+const kinds = { '+': 'added', '-': 'removed', ' ': '' };
+
+function parse(source) {
+  const files = [];
+  let hunk, before = 0, after = 0, beforeLeft = 0, afterLeft = 0;
+  for (const text of source.replace(/\r/g, '').split('\n')) {
+    if (beforeLeft > 0 || afterLeft > 0) {
+      if (text[0] === '\\') continue;
+      const sign = text[0] in kinds ? text[0] : ' ';
+      hunk.lines.push({ sign, text: text.slice(1), before: sign === '+' ? '' : before, after: sign === '-' ? '' : after });
+      if (sign !== '+') { before++; beforeLeft--; }
+      if (sign !== '-') { after++; afterLeft--; }
+      continue;
+    }
+    const file = text.match(/^diff --git a\/.* b\/(.*)$/);
+    if (file) { files.push({ name: file[1], hunks: [] }); continue; }
+    const header = text.match(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@ ?(.*)$/);
+    if (!header) continue;
+    before = +header[1]; beforeLeft = +(header[2] ?? 1);
+    after = +header[3]; afterLeft = +(header[4] ?? 1);
+    hunk = { header: text, lines: [] };
+    files.at(-1).hunks.push(hunk);
+  }
+  return files;
+}
+
+function addCell(row, text, className) {
+  const cell = row.insertCell();
+  cell.textContent = text;
+  cell.className = className;
+  return cell;
+}
+
+function addSide(row, line, side) {
+  const kind = line ? kinds[line.sign] : 'empty';
+  addCell(row, line ? line[side] : '', 'number ' + kind);
+  addCell(row, line ? line.sign + ' ' + line.text : '', kind);
+}
+
+function addSingleLines(table, lines) {
+  for (const line of lines) {
+    const row = table.insertRow(), kind = kinds[line.sign];
+    addCell(row, line.before, 'number ' + kind);
+    addCell(row, line.after, 'number ' + kind);
+    addCell(row, line.sign + ' ' + line.text, kind);
+  }
+}
+
+function addSplitLines(table, lines) {
+  let removed = [], added = [];
+  const flush = () => {
+    for (let index = 0; index < Math.max(removed.length, added.length); index++) {
+      const row = table.insertRow();
+      addSide(row, removed[index], 'before');
+      addSide(row, added[index], 'after');
+    }
+    removed = []; added = [];
+  };
+  for (const line of lines) {
+    if (line.sign === '-') { if (added.length) flush(); removed.push(line); continue; }
+    if (line.sign === '+') { added.push(line); continue; }
+    flush();
+    const row = table.insertRow();
+    addSide(row, line, 'before');
+    addSide(row, line, 'after');
+  }
+  flush();
+}
+
+function fileView(file, split) {
+  const count = sign => file.hunks.flatMap(hunk => hunk.lines).filter(line => line.sign === sign).length;
+  const title = document.createElement('div');
+  title.style.cssText = 'font-family:var(--font-mono);font-size:13px;margin-bottom:4px;overflow-wrap:anywhere';
+  title.textContent = `${file.name}  +${count('+')} −${count('-')}`;
+  const table = document.createElement('table');
+  const columns = document.createElement('colgroup');
+  for (const width of split ? ['40px', '', '40px', ''] : ['40px', '40px', '']) {
+    const column = document.createElement('col');
+    column.style.width = width;
+    columns.append(column);
+  }
+  table.append(columns);
+  for (const hunk of file.hunks) {
+    addCell(table.insertRow(), hunk.header, 'hunk').colSpan = split ? 4 : 3;
+    (split ? addSplitLines : addSingleLines)(table, hunk.lines);
+  }
+  const box = document.createElement('div');
+  box.className = 'diff-box';
+  box.append(table);
+  return [title, box];
+}
+
+const files = parse(document.getElementById('source').textContent);
+
+function draw(split) {
+  document.getElementById('files').replaceChildren(...files.flatMap(file => fileView(file, split)));
+  for (const [id, pressed] of [['single', !split], ['split', split]]) {
+    const button = document.getElementById(id);
+    button.setAttribute('aria-pressed', pressed);
+    button.style.background = pressed ? 'var(--fill-ghost-selected)' : '';
+  }
+}
+
+document.getElementById('single').onclick = () => draw(false);
+document.getElementById('split').onclick = () => draw(true);
+draw(false);
+</script>

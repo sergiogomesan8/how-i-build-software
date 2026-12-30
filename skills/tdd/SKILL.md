@@ -12,14 +12,23 @@ When to tidy and how is in [tidy-first-and-refactoring.md](../../docs/software-d
 
 - **No production code without a failing test first.**
 - **One behaviour per cycle.** Two unrelated assertions mean two cycles.
-- **Show before writing.** Every test and every change appears in the chat before it's written.
+- **Show before writing.** Every test appears in the chat before it's written, drawing first and code after. Every production change appears in a few lines before it's written, and as a diff once it passes.
 - **Run the tests after every change**, behaviour or structure, plus any other fast check the project has (linter, type checker), so a mistake shows up as early as possible.
 - **One commit per cycle** (red, green and refactor together). **One commit per tidying**, and a tidying never changes behaviour or test expectations.
 - **Nothing is committed without the user's OK.** Propose the commit as soon as a cycle or a tidying is green and reviewed; don't pile up uncommitted work.
 
 ## Pace
 
-By default, **stop after every step** (the test, its failure, the code, the green run, the refactor) and wait for the user before the next one. The user sets the pace and can widen it, for example "chain until green" or "do the whole cycle". Keep that pace until the user changes it, and never assume more than was given.
+By default, **stop at each of these steps** and wait until the user says it's understood:
+
+1. **Test:** what we're going to test, before writing it.
+2. **Red:** it fails, and why.
+3. **Green:** it works. The user stops here to read and judge the code.
+4. **Refactor:** only if something needs tidying.
+
+The commit always comes last, and always with a question. End each stop with one question, title it in plain words and write it in the user's language.
+
+The user can widen the pace, for example "do the whole cycle", but only for the current task: the next one starts again from this default, even if a memory from an earlier session says otherwise.
 
 ## 1. Start: the outer loop
 
@@ -59,33 +68,65 @@ Wait for the decision. If it's (a), do the tidying as its own step: show it, run
 
 ## 3. The cycle
 
-**Red.** Show the test, then write it and run it. Confirm it fails, and for the right reason; show the failure.
+**Test.** Start from the validated scenario and agree which tests the code needs. Draw each one, then show its code:
 
-```
-### Cycle N — Red
-Testing: <the behaviour, in one sentence>
-<test>
+````markdown
+### <the behaviour, in one plain sentence>
+
+```text
+📍 STARTING POINT     <what exists before, with its real values,
+      │                and whatever helps to understand it>
+      ▼
+🛠️ WHAT WE DO         <one action>
+      │
+      ▼
+🎯 WHAT WE EXPECT     <the exact result, and why>
+
+💥 WITHOUT THIS TEST  <the mistake nobody would notice>
 ```
 
-**Green.** Show the minimal code that makes it pass, then write it and run all the tests.
+<the test's code>
+````
 
-```
-### Cycle N — Green
-Making it pass with: <one sentence>
-<code>
+- When several tests are almost the same, show one whole, and of the others only what changes and what each is for.
+- Say which tests you'd leave out and why. If the scenario already covers everything, say so instead of inventing more.
+- If it isn't obvious where a new rule belongs, ask here.
+
+**Red.** Write the agreed tests, run them and confirm they fail for the right reason. Then show the failure with its real values, and the minimal code that would fix it, explaining any syntax that's new to the user:
+
+````markdown
+```text
+🎯 WE EXPECTED        <result>
+❌ WE GOT             <result>
+
+🔍 WHY                <the cause, in plain words>
 ```
 
-**Refactor.** Clean only the code this cycle touched, without changing behaviour: names, duplication, small extractions. Name the refactoring (see the smells table in the tidying doc). If nothing needs cleaning, say so. Run the tests.
+**What would fix it:** <one sentence>
 
-**Back to the outer loop.** Run the acceptance scenario. Then close the cycle:
+<the code, in a few lines>
+````
 
+**Green.** Write that code and run all the tests. Keep the message short, because the user is here to read the code:
+
+```markdown
+**What I did:** <…>
+**Why:** <…>
+**How:** <…>
+
+<the diff of the production code; the tests are only linked>
+
+**Does anything need tidying?** <your opinion, with its reason>
+**Commit, if you're happy with it:** <type>: <description>
 ```
-### Cycle N — Done
-Behaviour added: <what the system does now that it didn't before>
-Tests: all passing. Scenario: <still failing because… / passing>
-Commit proposed: <type>: <description>
-Next: cycle N+1 — <…> | the scenario passes
-```
+
+Show the diff with [diff-view.html](diff-view.html): put a one-sentence summary in `{{SUMMARY}}` and the output of `git diff` in `{{DIFF}}`, change nothing else, and draw it in the chat. If the diff contains `</script`, write it as `<\/script`. Where the chat can't draw HTML, use a `diff` code block.
+
+Add a line only for something the user must know, such as a test that fails or a part left broken on purpose. If they ask for a change, make it, run the tests and show this step again with the new diff.
+
+**Refactor.** Only if you or the user see something to tidy. Clean only the code this cycle touched, without changing behaviour: names, duplication, small extractions. Say what bothers, what you'd do and what doesn't change, name the refactoring (see the smells table in the tidying doc), and wait for the OK. Run the tests and show the diff.
+
+**Back to the outer loop.** After the commit, say whether the scenario passes or what it still needs, and what the next cycle is.
 
 When the scenario passes, the story's behaviour is done: propose the end-of-task review.
 
