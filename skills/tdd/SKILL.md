@@ -12,7 +12,7 @@ When to tidy and how is in [tidy-first-and-refactoring.md](../../docs/software-d
 
 - **No production code without a failing test first.**
 - **One behaviour per cycle.** Two unrelated assertions mean two cycles.
-- **Show before writing.** Every test appears in the chat before it's written, drawing first and code after. Every production change appears in a few lines before it's written, and as a diff once it passes.
+- **Show before writing.** Every test appears in the chat before it's written, drawing first and code after. Every production change appears in a few lines before it's written, and the user reads it in the app or their editor once it passes.
 - **Run the tests after every change**, behaviour or structure, plus any other fast check the project has (linter, type checker), so a mistake shows up as early as possible.
 - **One commit per cycle** (red, green and refactor together). **One commit per tidying**, and a tidying never changes behaviour or test expectations.
 - **Nothing is committed without the user's OK.** Propose the commit as soon as a cycle or a tidying is green and reviewed; don't pile up uncommitted work.
@@ -107,24 +107,25 @@ Wait for the decision. If it's (a), do the tidying as its own step: show it, run
 <the code, in a few lines>
 ````
 
-**Green.** Write that code and run all the tests. Keep the message short, because the user is here to read the code:
+**Green.** Write that code and run all the tests. Open the changes for the user and keep the message short, because they're here to read the code:
 
 ```markdown
 **What I did:** <…>
 **Why:** <…>
 **How:** <…>
 
-<the diff of the production code; the tests are only linked>
+**Where to look:** <the file, and what deserves attention in it>
+**Tests:** <how many pass and fail>
 
 **Does anything need tidying?** <your opinion, with its reason>
 **Commit, if you're happy with it:** <type>: <description>
 ```
 
-Show the diff with [diff-view.html](diff-view.html): put a one-sentence summary in `{{SUMMARY}}` and the output of `git diff` in `{{DIFF}}`, change nothing else, and draw it in the chat. If the diff contains `</script`, write it as `<\/script`. Where the chat can't draw HTML, use a `diff` code block.
+**Put the diff in front of the user.** Before writing the message, open the app's changes panel on the uncommitted changes, at the file that matters most. Close it once they say the change is fine, unless they already had it open. If the panel can't be opened, name the changed files so they can open them in their editor.
 
-Add a line only for something the user must know, such as a test that fails or a part left broken on purpose. If they ask for a change, make it, run the tests and show this step again with the new diff.
+Add a line only for something the user must know, such as a test that fails or a part left broken on purpose. If they ask for a change, make it, run the tests and show this step again.
 
-**Refactor.** Only if you or the user see something to tidy. Clean only the code this cycle touched, without changing behaviour: names, duplication, small extractions. Say what bothers, what you'd do and what doesn't change, name the refactoring (see the smells table in the tidying doc), and wait for the OK. Run the tests and show the diff.
+**Refactor.** Only if you or the user see something to tidy. Clean only the code this cycle touched, without changing behaviour: names, duplication, small extractions. Say what bothers, what you'd do and what doesn't change, name the refactoring (see the smells table in the tidying doc), and wait for the OK. Run the tests and open the changes, as in Green.
 
 **Back to the outer loop.** After the commit, say whether the scenario passes or what it still needs, and what the next cycle is.
 
