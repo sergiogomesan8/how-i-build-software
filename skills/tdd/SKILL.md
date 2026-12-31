@@ -121,7 +121,7 @@ Wait for the decision. If it's (a), do the tidying as its own step: show it, run
 **Commit, if you're happy with it:** <type>: <description>
 ```
 
-**Never paste the diff in the chat**: it spends tokens on something the user can already see. If the app has a panel for changes, open it yourself before writing the message, on the uncommitted changes and at the file that matters most; never ask the user to open it. Close it as soon as they say the change is fine, unless they already had it open. Only if it can't be opened, say so in one line and name the changed files.
+**Put the diff in front of the user.** Before writing the message, open the app's changes panel on the uncommitted changes, at the file that matters most. Close it once they say the change is fine, unless they already had it open. If the panel can't be opened, name the changed files so they can open them in their editor.
 
 Add a line only for something the user must know, such as a test that fails or a part left broken on purpose. If they ask for a change, make it, run the tests and show this step again.
 
